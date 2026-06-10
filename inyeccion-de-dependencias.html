@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="configuracion-de-una-aplicacion-con-spring.html" class="md-nav__link">
+      <a href="configurar-una-aplicacion-con-spring.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Configuración de una aplicación con Spring
+    2. Configurar una aplicación con Spring
   
 
     
@@ -364,7 +366,7 @@
   <span class="md-ellipsis">
     
   
-    3. Inversión de control (IoC)
+    3. Inversión de control IoC
   
 
     
@@ -540,34 +542,33 @@
 
 
 <h1 id="4-inyeccion-de-dependencias">4. <span style="color: #365f91">Inyección de dependencias</span></h1>
-<p>La inyección de dependencias puede considerarse una consecuencia de la inversión de control. Ilustraremos esto con un nuevo ejemplo. Consideremos la siguiente aplicación web de tres capas:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006E400000137452FE004.png" width="680" height="120" style="display:inline-block; margin:4px;width:17.997cm;height:3.173cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E400000137452FE004.png" /></td></tr></table>
+<p>La inyección de dependencias puede considerarse una consecuencia de la inversión de control. Lo ilustraremos con un nuevo ejemplo. Consideremos la siguiente aplicación web de tres capas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006E400000137452FE004.png" width="680" height="120" style="display:inline-block; margin:4px;width:17.997cm;height:3.173cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E400000137452FE004.png" /></td></tr></table>
 
-<p>Supondremos que el acceso a la capa DAO está controlado por la interfaz [IArticlesDao] mencionada anteriormente y que toda la aplicación es una aplicación de compras basada en web. Los elementos son los gestionados por la capa [Dao]. Suponemos que el acceso a la capa de negocio está controlado por la siguiente interfaz:</p>
+<p>Supondremos que el acceso a la capa DAO está controlado por la interfaz [IArticlesDao] estudiada anteriormente y que el conjunto de la aplicación es una aplicación web de compra de artículos en Internet. Los artículos son los gestionados por la capa [Dao]. Suponemos que el acceso a la capa de negocio está controlado por la siguiente interfaz:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">Public</span><span class="w"> </span><span class="k">Interface</span><span class="w"> </span><span class="n">IArticlesDomain</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">Public</span><span class="w"> </span><span class="k">Interface</span><span class="w"> </span><span class="n">IArticlesDomain</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="c">&#39; buy a basket of items</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">Sub</span><span class="w"> </span><span class="nf">acheter</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">panier</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Panier</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="c">&#39; get the list of articles</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">Function</span><span class="w"> </span><span class="nf">getAllArticles</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IList</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="c">&#39; get a specific item</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="k">Function</span><span class="w"> </span><span class="nf">getArticleById</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">idArticle</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Article</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="c">&#39; to record errors</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="k">ReadOnly</span><span class="w"> </span><span class="k">Property</span><span class="w"> </span><span class="nf">erreurs</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">ArrayList</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">End</span><span class="w"> </span><span class="k">Interface</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">     </span><span class="c">&#39; comprar una cesta de artículos</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">Sub</span><span class="w"> </span><span class="nf">acheter</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">panier</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Panier</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">     </span><span class="c">&#39; se obtiene la lista de artículos</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">Function</span><span class="w"> </span><span class="nf">getAllArticles</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IList</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">     </span><span class="c">&#39; obtener un artículo concreto</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">Function</span><span class="w"> </span><span class="nf">getArticleById</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">idArticle</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Article</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">     </span><span class="c">&#39; para registrar los errores</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">ReadOnly</span><span class="w"> </span><span class="k">Property</span><span class="w"> </span><span class="nf">erreurs</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">ArrayList</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">End</span><span class="w"> </span><span class="k">Interface</span>
 </code></pre></div>
-<p>No nos detendremos en el significado de los distintos métodos. Simplemente señalaremos que el método [getAllArticles], que se supone que recupera la lista de todos los artículos en venta, necesita acceder a los datos. Para obtenerlos, debe llamar a la interfaz [IArticlesDao]. El esqueleto de una clase que implemente la interfaz [IArticlesDomain] podría tener este aspecto:</p>
+<p>No nos detendremos en el significado de los distintos métodos. Simplemente señalaremos que el método [getAllArticles], que debe obtener la lista de todos los artículos en venta, necesita tener acceso a los datos. Para obtenerlos, debe dirigirse a la interfaz [IArticlesDao]. El esqueleto de una clase de implementación de la interfaz [IArticlesDomain] podría tener este aspecto:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">istia.st.articles.dao</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">...</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.articles.domain</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">AchatsArticles</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="k">Implements</span><span class="w"> </span><span class="n">IArticlesDomain</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="c">&#39;private fields</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">         </span><span class="c">&#39;campos privados</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_erreurs</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">ArrayList</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="c">&#39; manufacturer</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="c">&#39; constructeur</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="p">)</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">            </span><span class="n">_articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
@@ -575,8 +576,8 @@
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 <a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
-<p>Como hemos mencionado, algunos métodos de la interfaz de la capa de negocio necesitan solicitar datos a la capa [Dao]. Por lo tanto, nuestra clase de implementación [AchatsArticles] de la interfaz [IArticlesDomain] necesita una referencia a una implementación de la interfaz [IArticlesDao]. En el código anterior, el campo privado [_articlesDao] sirve como dicha referencia. Esta referencia se proporciona al crear un objeto [AchatsArticles].</p>
-<p>Supongamos que se ha escrito la clase [ItemPurchases] y queremos probarla con una prueba [Nunit]. Creemos esta prueba de modo que utilice un archivo de configuración de Spring:</p>
+<p>Como ya hemos dicho, algunos métodos de la interfaz de la capa de negocio necesitan solicitar datos a la capa [Dao]. Por lo tanto, nuestra clase de implementación [AchatsArticles] de la interfaz [IArticlesDomain] necesita una referencia a una implementación de la interfaz [IArticlesDao]. En el ejemplo anterior, el campo privado [_articlesDao] es esa referencia. Esta se proporciona en el momento de la construcción de un objeto [AchatsArticles].</p>
+<p>Supongamos que se ha escrito la clase [AchatsArticles] y que queremos probarla con una prueba de tipo [Nunit]. Creemos esta última para que utilice un archivo de configuración de Spring:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">...</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">Spring.Objects.Factory.Xml</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.IO</span>
@@ -584,20 +585,20 @@
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="o">&lt;</span><span class="n">TestFixture</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitSpringTestArticlesDomain</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">         </span><span class="c">&#39; el objeto a probar</span>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">articlesDomain</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDomain</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">      </span><span class="c">&#39; retrieve an instance of the Spring object manufacturer</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">       </span><span class="c">&#39; se recupera una instancia del generador de objetos Spring</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="p">(</span><span class="k">New</span><span class="w"> </span><span class="n">FileStream</span><span class="p">(</span><span class="s">&quot;spring-config-domain.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FileMode</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">      </span><span class="c">&#39; request instantiation of the articles dao object</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">       </span><span class="c">&#39; se solicita la instanciación del objeto artículos dao</span>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">            </span><span class="n">articlesDomain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;articlesdomain&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="p">)</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">...</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 </code></pre></div>
-<p>¿Cuál sería el contenido del archivo de configuración de Spring [spring-config-domain.xml]? Podría ser el siguiente:</p>
+<p>¿Cuál sería el contenido del archivo de configuración [spring-config-domain.xml] de Spring? Podría ser el siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="cp">&lt;!DOCTYPE objects PUBLIC &quot;-//SPRING//DTD OBJECT//EN&quot;</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="cp">&quot;http://www.springframework.net/dtd/spring-objects.dtd&quot;&gt;</span>
@@ -605,7 +606,7 @@
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">&lt;objects&gt;</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">&lt;description&gt;</span>Gestion<span class="w"> </span>d&#39;une<span class="w"> </span>table<span class="w"> </span>d&#39;articles<span class="nt">&lt;/description&gt;</span>
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">     </span><span class="cm">&lt;!-- the IArticlesDao interface implementation class --&gt;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de implementación de la interfaz IArticlesDao --&gt;</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;articlesdao&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.articles.dao.ArticlesDaoPlainODBC, articlesdao&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">      </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>odbc-firebird-articles<span class="nt">&lt;/value&gt;</span>
@@ -618,7 +619,7 @@
 <a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
 <a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
 <a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">     </span><span class="cm">&lt;!-- the IArticlesDomain interface implementation class --&gt;</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de implementación de la interfaz IArticlesDomain --&gt;</span>
 <a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">  </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;articlesdomain&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.articles.domain.AchatsArticles, articlesdomain&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">      </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">        </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">object=</span><span class="s">&quot;articlesdao&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
@@ -626,45 +627,52 @@
 <a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">  </span><span class="nt">&lt;/object&gt;</span>
 <a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="nt">&lt;/objects&gt;</span>
 </code></pre></div>
-<p>Este archivo es el que ya se utilizó para instanciar el singleton [IArticlesDao] de la capa [Dao], al que hemos añadido el código para instanciar el singleton [IArticlesDomain] de la capa de negocio. ¿Cómo se construirá esto?</p>
+<p>Este archivo es el que ya se utilizó para instanciar el singleton de tipo [IArticlesDao] de la capa [Dao], al que se ha añadido el código para instanciar el singleton de tipo [IArticlesDomain] de la capa de negocio. ¿Cómo se construirá este?</p>
 <ul>
-<li>El código externo solicita una referencia al singleton denominado «articlesdomain» de Spring en el archivo de configuración. Este es el caso del método [init] de nuestra clase de prueba:</li>
+  <li>Un código externo solicita a Spring una referencia al singleton denominado «articlesdomain» en el archivo de configuración. Este es el caso del método [init] de nuestra clase de prueba:
+  </li>
 </ul>
+
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">        &lt;SetUp()&gt;</span><span class="w"> </span>_
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">      </span><span class="c">&#39; retrieve an instance of the Spring object manufacturer</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">       </span><span class="c">&#39; se obtiene una instancia del generador de objetos de Spring</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="p">(</span><span class="k">New</span><span class="w"> </span><span class="n">FileStream</span><span class="p">(</span><span class="s">&quot;spring-config-domain.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FileMode</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="c">&#39; request instantiation of the articles dao object</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">       </span><span class="c">&#39; se solicita la instanciación del objeto «artículos» dao</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">            </span><span class="n">articlesDomain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;articlesdomain&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="p">)</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 </code></pre></div>
 <ul>
-<li>Spring busca la definición del singleton en cuestión en su archivo de configuración. Descubre que, para instanciarlo, necesita otro singleton llamado «articlesdao»:</li>
+  <li>Spring encuentra en su archivo de configuración la definición del singleton en cuestión. Descubre que, para instanciarlo, necesita otro singleton llamado «articlesdao»:
+  </li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">  </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;articlesdomain&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.articles.domain.AchatsArticles, articlesdomain&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">      </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">object=</span><span class="s">&quot;articlesdao&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">&lt;/constructor-arg&gt;</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">&lt;/object&gt;</span>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">  </span><span class="o">&lt;</span><span class="nx">object</span><span class="w"> </span><span class="nx">name</span><span class="o">=</span><span class="s2">&quot;articlesdomain&quot;</span><span class="w"> </span><span class="kd">class</span><span class="o">=</span><span class="s2">&quot;istia.st.articles.domain.AchatsArticles, articlesdomain&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">      </span><span class="o">&lt;</span><span class="kr">constructor</span><span class="o">-</span><span class="nx">arg</span><span class="w"> </span><span class="nx">index</span><span class="o">=</span><span class="s2">&quot;0&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="o">&lt;</span><span class="nx">ref</span><span class="w"> </span><span class="nx">object</span><span class="o">=</span><span class="s2">&quot;articlesdao&quot;</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/constructor-arg&gt;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="o">&lt;</span><span class="err">/object&gt;</span>
 </code></pre></div>
 <ul>
-<li>A continuación, Spring instanciará el singleton «articlesdao». Ya hemos explicado cómo lo hace.</li>
-<li>Una vez hecho esto, puede instanciar el singleton «articlesdomain» y devolver una referencia al mismo al código que lo solicitó.</li>
+  <li>Spring creará entonces una instancia del singleton «articlesdao». Ya hemos explicado cómo lo hace.
+  </li>
+  <li>Una vez hecho esto, puede instanciar el singleton «articlesdomain» y devolver una referencia al código que lo ha solicitado.
+  </li>
 </ul>
-<p>Este mecanismo podría representarse gráficamente de la siguiente manera:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000052A000001C675CF8BE7.png" width="661" height="227" style="display:inline-block; margin:4px;width:17.489cm;height:6.006cm;" class="odt-zoomable" data-zoom-src="images/100000000000052A000001C675CF8BE7.png" /></td></tr></table>
 
-<p>Podemos ver que Spring ha gestionado la dependencia que el singleton «articlesdomain» tenía del singleton «articlesdao». Para utilizar Spring de esta manera, tuvimos que crear una clase con un constructor que aceptara el singleton dependiente como argumento:</p>
+<p>Este mecanismo podría esquematizarse de la siguiente manera:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000052A000001C675CF8BE7.png" width="661" height="227" style="display:inline-block; margin:4px;width:17.489cm;height:6.006cm;" class="odt-zoomable" data-zoom-src="images/100000000000052A000001C675CF8BE7.png" /></td></tr></table>
+
+<p>Se observa que Spring ha gestionado la dependencia que tenía el singleton «articlesdomain» respecto al singleton «articlesdao». Para utilizar Spring de esta manera, hemos tenido que crear una clase con un constructor que acepte como argumento el singleton dependiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">istia.st.articles.dao</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">...</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.articles.domain</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">AchatsArticles</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="k">Implements</span><span class="w"> </span><span class="n">IArticlesDomain</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="c">&#39;private fields</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">         </span><span class="c">&#39;campos privados</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span>
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="c">&#39; manufacturer</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="c">&#39; constructeur</span>
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">articlesDao</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="p">)</span>
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">            </span><span class="n">_articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
@@ -672,10 +680,12 @@
 <a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 <a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
-<p>El término «inyección de dependencias» abarca ambos:</p>
+<p>El término «inyección de dependencias» abarca tanto:</p>
 <ul>
-<li>la forma específica de construir las clases que se van a instanciar en función de sus dependencias</li>
-<li>la forma en que Spring gestiona estas dependencias al instanciar dichas clases</li>
+  <li>la forma específica de construir las clases que se van a instanciar en función de sus dependencias
+  </li>
+  <li>la forma en que Spring gestiona estas dependencias en el momento de la instanciación de estas clases
+  </li>
 </ul>
 
 

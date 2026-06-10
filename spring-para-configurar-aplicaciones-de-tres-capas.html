@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="configuracion-de-una-aplicacion-con-spring.html" class="md-nav__link">
+      <a href="configurar-una-aplicacion-con-spring.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Configuración de una aplicación con Spring
+    2. Configurar una aplicación con Spring
   
 
     
@@ -364,7 +366,7 @@
   <span class="md-ellipsis">
     
   
-    3. Inversión de control (IoC)
+    3. Inversión de control IoC
   
 
     
@@ -509,10 +511,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#62-la-capa-de-acceso-a-datos" class="md-nav__link">
+  <a href="#62-la-capa-de-acceso-a-los-datos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2. La capa de acceso a datos
+        6.2. La capa de acceso a los datos
       
     </span>
   </a>
@@ -632,71 +634,75 @@
 
 
 <h1 id="6-spring-para-configurar-aplicaciones-de-tres-capas">6. <span style="color: #365f91">Spring para configurar aplicaciones de tres capas</span></h1>
-<p>Aquí, utilizaremos un ejemplo para explorar cómo se puede usar Spring para configurar aplicaciones de tres capas. Un ejemplo común de este tipo de aplicaciones son las aplicaciones web.</p>
+<p>En este artículo nos proponemos estudiar, a través de un ejemplo, cómo se puede utilizar Spring para configurar aplicaciones de tres capas. Un ejemplo habitual de este tipo de aplicaciones son las aplicaciones web.</p>
 <h2 id="61-el-problema">6.1. <span style="color: #4f81bd">El problema</span></h2>
-<p>Queremos crear una aplicación de tres capas con la siguiente estructura:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006D1000001251119C6A2.png" width="680" height="114" style="display:inline-block; margin:4px;width:17.997cm;height:3.022cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D1000001251119C6A2.png" /></td></tr></table>
+<p>Queremos construir una aplicación de tres capas con la siguiente estructura:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006D1000001251119C6A2.png" width="680" height="114" style="display:inline-block; margin:4px;width:17.997cm;height:3.022cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D1000001251119C6A2.png" /></td></tr></table>
 
 <ul>
-  <li>Las tres capas serán independientes gracias al uso de interfaces
+  <li>las tres capas serán independientes gracias al uso de interfaces
   </li>
-  <li>La integración de las tres capas correrá a cargo de Spring
+  <li>la integración de las tres capas se llevará a cabo mediante Spring
   </li>
-  <li>Crearemos paquetes independientes para cada una de las tres capas, a los que llamaremos [<b>control]</b>, [<b>domain] </b>y [<b>dao]</b>. Un paquete adicional, [<b>tests], </b>contendrá las aplicaciones de prueba.
+  <li>Se crearán paquetes separados para cada una de las tres capas, que se denominarán [control], [domain] y [dao]. Un paquete adicional, [tests], contendrá las aplicaciones de prueba.
   </li>
 </ul>
-<h2 id="62-la-capa-de-acceso-a-datos">6.2. <span style="color: #4f81bd">La capa de acceso a datos</span></h2>
+
+<h2 id="62-la-capa-de-acceso-a-los-datos">6.2. <span style="color: #4f81bd">La capa de acceso a los datos</span></h2>
 <p>La capa DAO implementará la siguiente interfaz:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.spring3tier.dao</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Interface</span><span class="w"> </span><span class="n">IDao</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">        </span><span class="c">&#39; do something in the diaper [dao]</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">         </span><span class="c">&#39; Hacer algo en la capa [dao]</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">doSomethingInDaoLayer</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Interface</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
 <ul>
-  <li>Escribe dos clases, <b>Dao1Impl1 </b>y <b>Dao1Impl2</b>, que implementen la interfaz <b>IDao</b>. El método <b>Dao1Impl1</b>.<b>doSomethingInDaoLayer </b>devolverá a+b, y el método <b>Dao1Impl2</b>.<b>doSomethingInDaoLayer </b>devolverá a-b.
+  <li>Escribir dos clases <b>Dao1Impl1 </b>y <b>Dao1Impl2 </b>que implementen la interfaz <b>IDao</b>. El método <b>Dao1Impl1</b>. <b>doSomethingInDaoLayer </b>devolverá a+b y el método <b>Dao1Impl2</b>. <b>doSomethingInDaoLayer </b>devolverá a-b.
   </li>
-  <li>Escribe una clase de prueba NUnit para probar las dos clases anteriores
+  <li>Escribir una clase de prueba NUnit que pruebe las dos clases anteriores
   </li>
 </ul>
+
 <h2 id="63-la-capa-de-negocio">6.3. <span style="color: #4f81bd">La capa de negocio</span></h2>
 <p>La capa de negocio implementará la siguiente interfaz:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.spring3tier.domain</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Interface</span><span class="w"> </span><span class="n">IDomain</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="c">&#39; do something in the [domain] layer</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">         </span><span class="c">&#39; hacer algo en la capa [domain]</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">doSomethingInDomainLayer</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Interface</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
 <ul>
-  <li>Escribe dos clases, <b>Domain1Impl1 </b>y <b>Domain1Impl2, </b>que implementen la interfaz <b>IDomain</b>. Estas clases tendrán un campo privado de tipo <b>IDao </b>que se puede inicializar mediante una propiedad pública. El método <b>doSomethingInDomainLayer </b>de la clase<b> </b>[<b>DomainImpl1] </b>incrementará a y b en uno y, a continuación, pasará estos dos parámetros al método <b>doSomethingInDaoLayer </b>del objeto <b>IDao1</b> recibido. El método <b>doSomethingInDomainLayer </b>de la clase [Domain1Impl2] decrementará a y b en uno antes de hacer lo mismo.
+  <li>Escribir dos clases <b>Domain1Impl1 </b>y <b>Domain1Impl2 </b>que implementen la interfaz <b>IDomain</b>. Estas clases tendrán un campo privado de tipo <b>IDao </b>que se podrá inicializar mediante una propiedad pública. El método <b>doSomethingInDomainLayer </b>de la clase [DomainImpl1] incrementará a y b en una unidad y, a continuación, pasará estos dos parámetros al método <b>doSomethingInDaoLayer </b>del objeto de tipo <b>IDao1 </b>recibido. El método <b>doSomethingInDomainLayer </b>de la clase [<b>Domain1Impl2elle</b>] decrementará a y b en una unidad antes de hacer lo mismo.
   </li>
-  <li>Escribe una clase de prueba NUnit para probar las dos clases anteriores
+  <li>Escribir una clase de prueba NUnit que pruebe las dos clases anteriores
   </li>
 </ul>
+
 <h2 id="64-la-capa-de-interfaz-de-usuario">6.4. <span style="color: #4f81bd">La capa de interfaz de usuario</span></h2>
 <p>La capa de interfaz de usuario implementará la siguiente interfaz:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.spring3tier.control</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Interface</span><span class="w"> </span><span class="n">IControl</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="c">&#39; do something in the [control] layer</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">         </span><span class="c">&#39; hacer algo en la capa [control]</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">        </span><span class="k">Function</span><span class="w"> </span><span class="nf">doSomethingInControlLayer</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span><span class="p">)</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Interface</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
 <ul>
-  <li>Escribe dos clases, <b>Control1Impl1 </b>y <b>Control1Impl2, </b>que implementen la interfaz <b>IControl1</b>. Estas clases tendrán un campo privado de tipo <b>IDomain </b>que se puede inicializar mediante una propiedad pública. El método <b>doSomethingInControlLayer </b>de la clase<b> </b>[<b>Control1Impl1] </b>incrementará a y b en uno y, a continuación, pasará estos dos parámetros al método <b>doSomethingInDomainLayer </b>del objeto <b>IDomain1</b> recibido. Por otro lado, el método <b>doSomethingInControlLayer </b>de la clase<b> </b>[<b>Control1Impl2] </b>decrementará a y b en uno antes de hacer lo mismo.
+  <li>Escribir dos clases <b>Control1Impl1 </b>y <b>Control1Impl2 </b>que implementen la interfaz <b>IContro1</b>. Estas clases tendrán un campo privado de tipo <b>IDomain </b>que se podrá inicializar mediante una propiedad pública. El método <b>doSomethingInControlLayer </b>de la clase [Control1Impl1] incrementará a y b en una unidad y, a continuación, pasará estos dos parámetros al método <b>doSomethingInDomainLayer </b>del objeto de tipo <b>IDomain1 </b>recibido. El método <b>doSomethingInControlLayer </b>de la clase [Control11Impl2], por su parte, decrementará a y b en una unidad antes de hacer lo mismo.
   </li>
-  <li>Escribe una clase de prueba NUnit para probar las dos clases anteriores
+  <li>Escribir una clase de prueba NUnit que pruebe las dos clases anteriores
   </li>
 </ul>
+
 <h2 id="65-integracion-con-spring">6.5. <span style="color: #4f81bd">Integración con Spring</span></h2>
 <ul>
-  <li>Escribe un archivo de configuración de Spring que determine qué clases debe utilizar cada una de las tres capas anteriores
+  <li>Escribir un archivo de configuración de Spring que decida qué clases deberá utilizar cada una de las tres capas anteriores
   </li>
-  <li>Escribe una clase de prueba NUnit utilizando diferentes configuraciones de Spring para destacar la flexibilidad de la aplicación
+  <li>Escribir una clase de prueba NUnit que utilice diferentes configuraciones de Spring, con el fin de poner de relieve la flexibilidad de la aplicación escrita
   </li>
-  <li>Escribe una aplicación independiente (método main) que pase dos parámetros al método [doSomethingInControlLayer] de la interfaz <b>IControl</b> implementada y muestre el resultado devuelto por la interfaz.
+  <li>Escribir una aplicación autónoma (método main) que pase dos parámetros al método [doSomethingInControlLayer] de la interfaz <b>IControl </b>implementada y muestre el resultado devuelto por la interfaz.
   </li>
 </ul>
 

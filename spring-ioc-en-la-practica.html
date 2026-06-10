@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="configuracion-de-una-aplicacion-con-spring.html" class="md-nav__link">
+      <a href="configurar-una-aplicacion-con-spring.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Configuración de una aplicación con Spring
+    2. Configurar una aplicación con Spring
   
 
     
@@ -364,7 +366,7 @@
   <span class="md-ellipsis">
     
   
-    3. Inversión de control (IoC)
+    3. Inversión de control IoC
   
 
     
@@ -610,21 +612,21 @@
 
 
 <h1 id="5-spring-ioc-en-la-practica">5. <span style="color: #365f91">Spring IoC en la práctica</span></h1>
-<p>Ahora utilizaremos ejemplos para poner en práctica lo que hemos visto anteriormente.</p>
+<p>Ahora abordaremos, con ejemplos, la aplicación práctica de lo que hemos visto anteriormente.</p>
 <h2 id="51-ejemplo-1">5.1. <span style="color: #4f81bd">Ejemplo 1</span></h2>
-<p>La clase [Person.vb] es la siguiente:</p>
+<p>La clase [Personne.vb] es la siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.springioc.demos</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">Personne</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">        </span><span class="c">&#39; private fields</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">         </span><span class="c">&#39; campos privados</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_nom</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_age</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="c">&#39; default builder</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">         </span><span class="c">&#39; constructor por defecto</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">()</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="c">&#39; properties associated with private fields</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">         </span><span class="c">&#39; propiedades asociadas a los campos privados</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Property</span><span class="w"> </span><span class="nf">nom</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">            </span><span class="k">Get</span>
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">                </span><span class="k">Return</span><span class="w"> </span><span class="n">_nom</span>
@@ -643,17 +645,17 @@
 <a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">            </span><span class="k">End</span><span class="w"> </span><span class="k">Set</span>
 <a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Property</span>
 <a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">        </span><span class="c">&#39; identity chain</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">         </span><span class="c">&#39; cadena de identidad</span>
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Overrides</span><span class="w"> </span><span class="k">Function</span><span class="w"> </span><span class="nf">tostring</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">            </span><span class="k">Return</span><span class="w"> </span><span class="kt">String</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="s">&quot;[{0},{1}]&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">nom</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span>
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 <a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">        </span><span class="c">&#39; init method</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">         </span><span class="c">&#39; método init</span>
 <a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;init personne {0}&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">Me</span><span class="p">.</span><span class="n">ToString</span><span class="p">)</span>
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">        </span><span class="c">&#39; close method</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">         </span><span class="c">&#39; método close</span>
 <a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">close</span><span class="p">()</span>
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;destroy personne {0}&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">Me</span><span class="p">.</span><span class="n">ToString</span><span class="p">)</span>
 <a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
@@ -661,13 +663,17 @@
 <a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
-<p>La clase contiene:</p>
+<p>La clase presenta:</p>
 <ul>
-<li>dos campos privados, <strong>nombre</strong> y <strong>edad,</strong> accesibles a través de propiedades</li>
-<li>un método <strong>toString</strong> para recuperar el valor del objeto [Person] como una cadena</li>
-<li>un método <strong>init</strong> que Spring llamará cuando se cree el objeto, y un método <strong>close</strong> que se llamará cuando se destruya el objeto</li>
+  <li>dos campos privados <b>«nombre» </b>y <b>«edad» </b>accesibles a través de propiedades
+  </li>
+  <li>un método <b>toString </b>para recuperar el valor del objeto [Personne] en forma de cadena de caracteres
+  </li>
+  <li>un método <b>init </b>que será invocado por Spring al crear el objeto, un método <b>close </b>que será invocado al destruir el objeto
+  </li>
 </ul>
-<p>Para crear objetos de tipo [Person], utilizaremos el siguiente archivo [spring-config-1.xml] de Spring:</p>
+
+<p>Para crear objetos de tipo [Personne], utilizaremos el siguiente archivo Spring [spring-config-1.xml]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">&lt;!DOCTYPE objects PUBLIC &quot;-//SPRING//DTD OBJECT//EN&quot;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">&quot;http://www.springframework.net/dtd/spring-objects.dtd&quot;&gt;</span>
@@ -695,11 +701,15 @@
 </code></pre></div>
 <p>Este archivo </p>
 <ul>
-<li>define dos objetos con las claves respectivas «person1» y «person2» de tipo [Person]</li>
-<li>inicializa las propiedades [nombre, edad] para cada persona</li>
-<li>define los métodos que se llamarán durante la construcción inicial del objeto [init-method] y durante la destrucción del objeto [destroy-method]</li>
+  <li>define dos objetos de claves respectivos «persona1» y «persona2» de tipo [Personne]
+  </li>
+  <li>inicializa las propiedades [nom, age] de cada persona
+  </li>
+  <li>define los métodos que se deben llamar durante la construcción inicial del objeto [init-method] y durante la destrucción del objeto [destroy-method]
+  </li>
 </ul>
-<p>Para nuestras pruebas, utilizaremos clases de prueba de NUnit. La primera será la siguiente:</p>
+
+<p>Para nuestras pruebas, utilizaremos clases de prueba NUnit. La primera será la siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">Spring.Objects.Factory.Xml</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.IO</span>
@@ -710,12 +720,12 @@
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="o">&lt;</span><span class="n">TestFixture</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitTestSpringIocDemo1</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">         </span><span class="c">&#39; el objeto a probar</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">XmlObjectFactory</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">            </span><span class="c">&#39; create a factory instance</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">             </span><span class="c">&#39; se crea una instancia de factory</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">            </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="p">(</span><span class="k">New</span><span class="w"> </span><span class="n">FileStream</span><span class="p">(</span><span class="s">&quot;spring-config-1.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FileMode</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span>
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">            </span><span class="c">&#39; log</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;setup test&quot;</span><span class="p">)</span>
@@ -723,7 +733,7 @@
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
 <a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">Test</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">demo</span><span class="p">()</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">            </span><span class="c">&#39; retrieve [Person] objects from the Spring file using their keys</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">             </span><span class="c">&#39; recuperación de los objetos [Personne] del archivo Spring mediante su clave</span>
 <a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">personne1</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Personne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;personne1&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">Personne</span><span class="p">)</span>
 <a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;personne1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne1</span><span class="p">.</span><span class="n">ToString</span><span class="p">())</span>
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">personne2</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Personne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;personne2&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">Personne</span><span class="p">)</span>
@@ -734,11 +744,11 @@
 <a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
 <a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">TearDown</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">destroy</span><span class="p">()</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="w">            </span><span class="c">&#39; we destroy the singletons</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="w">             </span><span class="c">&#39; se destruyen los singletons</span>
 <a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="w">            </span><span class="n">factory</span><span class="p">.</span><span class="n">Dispose</span><span class="p">()</span>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="w">            </span><span class="c">&#39; release the factory resource</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="w">             </span><span class="c">&#39; se libera el recurso de la fábrica</span>
 <a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="w">            </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">Nothing</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="w">            </span><span class="c">&#39; follow-up</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="w">            </span><span class="c">&#39; suivi</span>
 <a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;teardown test&quot;</span><span class="p">)</span>
 <a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>
@@ -747,32 +757,47 @@
 </code></pre></div>
 <p><strong>Comentarios</strong>:</p>
 <ul>
-<li>Para recuperar los objetos definidos en el archivo [spring-config-1.xml], utilizamos un objeto de tipo [XmlObjectFactory]. Existen otros tipos de «fábrica» que permiten acceder a los singletons del archivo de configuración. El objeto [XmlObjectFactory] se obtiene en el método con el atributo [SetUp] de la clase de prueba y se almacena en una variable privada. Tenga en cuenta que el método con el atributo &lt;Setup()&gt; se ejecuta antes de cada prueba.</li>
-<li>El archivo [spring-config-1.xml] se colocará en la carpeta [bin] de la aplicación</li>
-<li>Spring puede utilizar archivos de configuración en varios formatos. El objeto [XmlObjectFactory] se utiliza para analizar un archivo de configuración en formato XML.</li>
-<li>La lectura de un archivo Spring devuelve un objeto de tipo [XmlObjectFactory], en este caso el objeto <strong><code>factory</code></strong>. Utilizando este objeto, se puede recuperar un singleton identificado por la clave <code>**C**</code> mediante <code>**factory.getObject(C)**</code>.</li>
-<li>El método [demo] recupera y muestra los valores de los singletons con las claves «person1» y «person2».</li>
+  <li>para obtener los objetos definidos en el archivo [spring-config-1.xml], utilizamos un objeto de tipo [XmlObjectFactory]. Existen otros tipos de «fábrica» que permiten acceder a los singletons del archivo de configuración. El objeto [XmlObjectFactory] se obtiene en el método de atributo [SetUp] de la clase de prueba y se almacena en una variable privada. Recordemos que el método dotado del atributo &lt;Setup()&gt; se ejecuta antes de cada prueba.
+  </li>
+  <li>El archivo [spring-config-1.xml] se colocará en la carpeta [bin] de la aplicación
+  </li>
+  <li>Spring puede utilizar archivos de configuración con diversos formatos. El objeto [XmlObjectFactory] permite analizar un archivo de configuración en formato XML.
+  </li>
+  <li>La evaluación de un archivo Spring devuelve un objeto de tipo [XmlObjectFactory], en este caso el objeto <b>factory</b>. Con este objeto, se obtiene un singleton identificado por la clave <b>C </b>mediante <b>factory.getObject(C)</b>.
+  </li>
+  <li>El método [demo] solicita y muestra el valor de los singletons con las claves «personne1» y «personne2».
+  </li>
 </ul>
+
 <p>La estructura del proyecto de Visual Studio es la siguiente:</p>
 <p><img src="images/100000000000011F0000017270D06E66.png" width="241" height="310" style="width:6.366cm;height:8.207cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000011F0000017270D06E66.png" /></p>
 <p><strong>Comentarios</strong>:</p>
 <ul>
-<li>El proyecto de VS se llama [demo1]</li>
-<li>La carpeta [istia] contiene el código fuente. El código compilado se guardará en la carpeta [bin] en el archivo DLL [demo1.dll]:</li>
+  <li>el proyecto VS se llama [demo1]
+  </li>
+  <li>la carpeta [istia] contiene los códigos fuente. Los códigos compilados se guardarán en la carpeta [bin] dentro de DLL [demo1.dll]:
+  </li>
 </ul>
-<p><img src="images/1000000000000149000000BDB4B91522.png" width="329" height="189" style="width:8.701cm;height:4.999cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000149000000BDB4B91522.png" /></p>
+
+<p><img src="images/1000000000000149000000BDB4B91522.png" width="329" height="189" style="width:8.701cm;height:5.001cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000149000000BDB4B91522.png" /></p>
 <ul>
-<li>El archivo [spring-config-1.xml] se encuentra en la carpeta [bin] del proyecto.</li>
-<li>La carpeta [bin] contiene los archivos que necesita la aplicación:<ul>
-<li><strong>Spring.Core.dll, Spring.Core.xml</strong> para las clases de Spring</li>
-<li><strong>log4net.dll</strong> para los registros de Spring</li>
-<li><strong>demo1.dll</strong>, que es la DLL generada por el proyecto</li>
+  <li>El archivo [spring-config-1.xml] se encuentra en la carpeta [bin] del proyecto.
+  </li>
+  <li>La carpeta [bin] contiene los archivos necesarios para la aplicación:
+    <ul>
+      <li><b>Spring.Core.dll, Spring.Core.xml </b> para las clases de Spring
+      </li>
+      <li><b>log4net.dll </b>para los registros de Spring
+      </li>
+      <li><b>demo1.dll, </b>que es el DLL generado por la generación del proyecto
+      </li>
+    </ul>
+  </li>
 </ul>
-</li>
-</ul>
-<p>La DLL [demo1.dll] generada por el proyecto se carga en la herramienta de pruebas gráficas [Nunit-Gui 2.2]. Esta herramienta muestra automáticamente las clases Nunit presentes en la DLL:</p>
+
+<p>El archivo DLL [demo1.dll] generado por el proyecto se carga en la herramienta de pruebas gráficas [Nunit-Gui 2.2]. Esta muestra automáticamente las clases Nunit presentes en el archivo DLL:</p>
 <p><img src="images/10000000000002D90000010F89DCB0C5.png" width="510" height="190" style="width:13.501cm;height:5.018cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002D90000010F89DCB0C5.png" /></p>
-<p>Al ejecutar el método [demo] de la prueba NUnit se obtienen los resultados que se muestran arriba y se enumeran a continuación:</p>
+<p>La ejecución del método [demo] de la prueba NUnit da los resultados indicados anteriormente y que se recogen a continuación:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
@@ -795,63 +820,73 @@
 </code></pre></div></td></tr></table></div>
 <p><strong>Comentarios</strong>:</p>
 <ul>
-<li>línea 2: la prueba comienza con la ejecución del método del atributo &lt;Setup()&gt;</li>
-<li>línea 3: la operación </li>
+  <li>línea 2: la prueba comienza con la ejecución del método de atributo &lt;Setup()&gt;
+  </li>
+  <li>línea 3: la operación 
+  </li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">            </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">personne1</span><span class="w"> </span><span class="n">As</span><span class="w"> </span><span class="n">Personne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="nb">GetObject</span><span class="p">(</span><span class="s2">&quot;personne1&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">Personne</span><span class="p">)</span>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">personne1</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Personne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;personne1&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">Personne</span><span class="p">)</span>
 </code></pre></div>
-<p>obligó a la creación del bean [person1]. Como en la definición del singleton [person1] habíamos escrito [init-method=&quot;init&quot;], se ejecutó el método [init] del objeto [Person] creado. Se muestra el mensaje correspondiente.</p>
+<p>ha forzado la creación del bean [personne1]. Dado que en la definición del singleton [personne1] se había escrito [init-method=&quot;init&quot;], se ejecutó el método [init] del objeto [Personne] creado. Se muestra el mensaje correspondiente.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>init personne [Simon,40]
 </code></pre></div>
 <ul>
-<li>Línea 4: La operación </li>
+  <li>línea 4: la operación 
+  </li>
 </ul>
+
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;personne1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne1</span><span class="p">.</span><span class="n">ToString</span><span class="p">())</span>
 </code></pre></div>
-<p>mostró el valor del objeto [Person] creado.</p>
+<p>ha mostrado el valor del objeto [Personne] creado.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>personne1=[Simon,40]
 </code></pre></div>
 <ul>
-<li>Líneas 5-6: Lo mismo ocurre con el bean clave [person2].</li>
+  <li>líneas 5-6: se repite el mismo fenómeno para el bean de clave [personne2].
+  </li>
 </ul>
+
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>init personne [Brigitte,20]
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>personne2=[Brigitte,20]
 </code></pre></div>
 <ul>
-<li>línea 7: la última operación </li>
+  <li>línea 7: la última operación 
+  </li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">personne2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;personne2&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">Personne</span><span class="p">)</span>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">personne2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;personne2&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">Personne</span><span class="p">)</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;personne2=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne2</span><span class="p">.</span><span class="n">ToString</span><span class="p">())</span>
 </code></pre></div>
-<p>dio como resultado una sola línea de salida:</p>
+<p>solo ha dado una línea de visualización:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>personne2=[Brigitte,20]
 </code></pre></div>
-<p>Por lo tanto, no provocó la creación de un nuevo objeto de tipo [Person]. Si hubiera sido así, se habría mostrado el método [init], lo cual no ocurre aquí. Este es el principio <strong>del singleton</strong>. Por defecto, Spring crea solo una única instancia de los beans en su archivo de configuración. Se trata de un servicio de referencia a objetos. Si se le solicita la referencia a un objeto que aún no se ha creado, lo crea y devuelve una referencia al mismo. Si el objeto ya se ha creado, Spring simplemente devuelve una referencia al mismo.</p>
+<p>Por lo tanto, no ha provocado la creación de un nuevo objeto de tipo [Personne]. Si hubiera sido así, se habría mostrado el método [init], lo cual no ocurre aquí. Este es el principio del <strong>singleton</strong>. Spring, por defecto, solo crea una única instancia de los beans de su archivo de configuración. Se trata de un servicio de referencias de objetos. Si se le solicita la referencia de un objeto aún no creado, lo crea y devuelve una referencia. Si el objeto ya ha sido creado, Spring se limita a proporcionar una referencia.</p>
 <ul>
-<li>Líneas 8-10: Se ejecuta el método del atributo &lt;TearDown()&gt; (línea 10). En su interior, la operación</li>
+  <li>líneas 8-10: se ejecuta el método de atributo &lt;TearDown()&gt; (línea 10). En su interior, la operación
+  </li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">            </span><span class="nx">the</span><span class="w"> </span><span class="nx">singletons</span><span class="w"> </span><span class="nx">are</span><span class="w"> </span><span class="nx">destroyed</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">            </span><span class="err">&#39;</span><span class="w"> </span><span class="nx">on</span><span class="w"> </span><span class="nx">détruit</span><span class="w"> </span><span class="nx">les</span><span class="w"> </span><span class="nx">singletons</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">            </span><span class="nx">factory</span><span class="p">.</span><span class="nx">Dispose</span><span class="p">()</span>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">             </span><span class="err">&#39;</span><span class="w"> </span><span class="nx">se</span><span class="w"> </span><span class="nx">destruyen</span><span class="w"> </span><span class="nx">los</span><span class="w"> </span><span class="nx">singletons</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">            </span><span class="nx">factory</span><span class="p">.</span><span class="nx">Dispose</span><span class="p">()</span>
 </code></pre></div>
-<p>provoca la destrucción de los singletons creados por Spring. Esto hace que cada uno de ellos ejecute su método [close], ya que habíamos escrito, en el archivo de configuración, para cada uno de ellos: «destroy-method=close». Esto es lo que indican las pantallas:</p>
+<p>provoca la destrucción de los singletons creados por Spring. Esto provoca que, para cada uno de ellos, se ejecute su método [close], ya que se había escrito, en el archivo de configuración, para cada uno de ellos: «destroy-method=close». Esto es lo que indican las salidas:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>destroy personne [Simon,40]
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>destroy personne [Brigitte,20]
 </code></pre></div>
-<p>Ahora que hemos cubierto los conceptos básicos de la configuración de Spring, podremos avanzar un poco más rápido en nuestras explicaciones.</p>
+<p>Ahora que ya conocemos los fundamentos de una configuración de Spring, nuestras explicaciones serán un poco más rápidas.</p>
 <h2 id="52-ejemplo-2">5.2. <span style="color: #4f81bd">Ejemplo 2</span></h2>
-<p>Consideremos la siguiente clase [Car] nueva:</p>
+<p>Consideremos la siguiente nueva clase [Voiture]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">istia.st.springioc.demos</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.springioc.demos</span>
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">Voiture</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">        </span><span class="c">&#39; private fields</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">         </span><span class="c">&#39; campos privados</span>
 <a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_marque</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_type</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_propriétaire</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Personne</span>
 <a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">        </span><span class="c">&#39; public property</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">         </span><span class="c">&#39; propiedades públicas</span>
 <a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Property</span><span class="w"> </span><span class="nf">marque</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">            </span><span class="k">Get</span>
 <a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">                </span><span class="k">Return</span><span class="w"> </span><span class="n">_marque</span>
@@ -879,14 +914,14 @@
 <a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a><span class="w">            </span><span class="k">End</span><span class="w"> </span><span class="k">Set</span>
 <a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Property</span>
 <a id="__codelineno-13-38" name="__codelineno-13-38" href="#__codelineno-13-38"></a>
-<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a><span class="w">        </span><span class="c">&#39; default builder</span>
+<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a><span class="w">         </span><span class="c">&#39; constructor por defecto</span>
 <a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">()</span>
 <a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a>
 <a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a>
-<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a><span class="w">        </span><span class="c">&#39; three-parameter constructor</span>
+<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a><span class="w">         </span><span class="c">&#39; constructor con tres parámetros</span>
 <a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">(</span><span class="k">ByVal</span><span class="w"> </span><span class="n">marque</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">propriétaire</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Personne</span><span class="p">)</span>
-<a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a><span class="w">            </span><span class="c">&#39; initialize private fields via their associated properties</span>
+<a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a><span class="w">             </span><span class="c">&#39; se inicializan los campos privados a través de sus propiedades asociadas</span>
 <a id="__codelineno-13-47" name="__codelineno-13-47" href="#__codelineno-13-47"></a><span class="w">            </span><span class="k">With</span><span class="w"> </span><span class="k">Me</span>
 <a id="__codelineno-13-48" name="__codelineno-13-48" href="#__codelineno-13-48"></a><span class="w">                </span><span class="p">.</span><span class="n">marque</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">marque</span>
 <a id="__codelineno-13-49" name="__codelineno-13-49" href="#__codelineno-13-49"></a><span class="w">                </span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">type</span>
@@ -894,12 +929,12 @@
 <a id="__codelineno-13-51" name="__codelineno-13-51" href="#__codelineno-13-51"></a><span class="w">            </span><span class="k">End</span><span class="w"> </span><span class="k">With</span>
 <a id="__codelineno-13-52" name="__codelineno-13-52" href="#__codelineno-13-52"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-13-53" name="__codelineno-13-53" href="#__codelineno-13-53"></a>
-<a id="__codelineno-13-54" name="__codelineno-13-54" href="#__codelineno-13-54"></a><span class="w">        </span><span class="c">&#39; car object identity string</span>
+<a id="__codelineno-13-54" name="__codelineno-13-54" href="#__codelineno-13-54"></a><span class="w">         </span><span class="c">&#39; cadena de identidad del objeto Coche</span>
 <a id="__codelineno-13-55" name="__codelineno-13-55" href="#__codelineno-13-55"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Overrides</span><span class="w"> </span><span class="k">Function</span><span class="w"> </span><span class="nf">tostring</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
 <a id="__codelineno-13-56" name="__codelineno-13-56" href="#__codelineno-13-56"></a><span class="w">            </span><span class="k">Return</span><span class="w"> </span><span class="kt">String</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="s">&quot;[{0},{1},{2}]&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">marque</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">propriétaire</span><span class="p">.</span><span class="n">ToString</span><span class="p">)</span>
 <a id="__codelineno-13-57" name="__codelineno-13-57" href="#__codelineno-13-57"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 <a id="__codelineno-13-58" name="__codelineno-13-58" href="#__codelineno-13-58"></a>
-<a id="__codelineno-13-59" name="__codelineno-13-59" href="#__codelineno-13-59"></a><span class="w">        </span><span class="c">&#39; init-destroy methods</span>
+<a id="__codelineno-13-59" name="__codelineno-13-59" href="#__codelineno-13-59"></a><span class="w">         </span><span class="c">&#39; métodos init-destroy</span>
 <a id="__codelineno-13-60" name="__codelineno-13-60" href="#__codelineno-13-60"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
 <a id="__codelineno-13-61" name="__codelineno-13-61" href="#__codelineno-13-61"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;init voiture {0}&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">Me</span><span class="p">.</span><span class="n">ToString</span><span class="p">)</span>
 <a id="__codelineno-13-62" name="__codelineno-13-62" href="#__codelineno-13-62"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
@@ -911,18 +946,22 @@
 <a id="__codelineno-13-68" name="__codelineno-13-68" href="#__codelineno-13-68"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 <a id="__codelineno-13-69" name="__codelineno-13-69" href="#__codelineno-13-69"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
-<p>La clase tiene:</p>
+<p>La clase presenta:</p>
 <ul>
-<li>tres campos privados: <strong>_type</strong>, <strong>_make</strong> y <strong>_owner</strong>. Estos campos se pueden inicializar y leer a través de propiedades públicas. También se pueden inicializar utilizando el constructor <strong>Car(String, String, Person)</strong>. La clase también tiene un constructor sin argumentos que permite crear primero un objeto [Car] sin inicializar y luego inicializarlo a través de sus propiedades públicas.</li>
-<li>un método <strong>toString</strong> para recuperar el valor del objeto [Car] como una cadena</li>
-<li>un método <strong>«init»</strong> que Spring llamará inmediatamente después de crear el objeto, y un método <strong>«destroy»</strong> que se llamará cuando se destruya el objeto</li>
+  <li>tres campos privados _type, _marque y _propriétaire. Estos campos pueden inicializarse y leerse mediante propiedades públicas. También pueden inicializarse utilizando el constructor <b>Coche(String, String, Persona)</b>. La clase también cuenta con un constructor sin argumentos que permite crear primero un objeto [Voiture] no inicializado y, a continuación, inicializarlo a través de sus propiedades públicas.
+  </li>
+  <li>un método <b>toString </b>para recuperar el valor del objeto [Voiture] en forma de cadena de caracteres
+  </li>
+  <li>un método <b>init </b>que será invocado por Spring justo después de la creación del objeto, un método <b>destroy </b>que será invocado al destruir el objeto
+  </li>
 </ul>
-<p>Para crear objetos de tipo [Car], utilizaremos el siguiente archivo [<strong>spring-config-2.xml</strong>] de Spring:</p>
+
+<p>Para crear objetos de tipo [Voiture], utilizaremos el siguiente archivo Spring [spring-config-2.xml]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="cp">&lt;!DOCTYPE objects PUBLIC &quot;-//SPRING//DTD OBJECT//EN&quot;</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="cp">&quot;http://www.springframework.net/dtd/spring-objects.dtd&quot;&gt;</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nt">&lt;objects&gt;</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">     </span><span class="cm">&lt;!-- people --&gt;</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">     </span><span class="cm">&lt;!-- personas --&gt;</span>
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;personne1&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.springioc.demos.Personne, demo1&quot;</span><span class="w"> </span><span class="na">init-method=</span><span class="s">&quot;init&quot;</span>
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">        </span><span class="na">destroy-method=</span><span class="s">&quot;close&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">        </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;nom&quot;</span><span class="nt">&gt;</span>
@@ -941,7 +980,7 @@
 <a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>20<span class="nt">&lt;/value&gt;</span>
 <a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="w">        </span><span class="nt">&lt;/property&gt;</span>
 <a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
-<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="w">     </span><span class="cm">&lt;!-- a car --&gt;</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="w">     </span><span class="cm">&lt;!-- un coche --&gt;</span>
 <a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;voiture1&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.springioc.demos.Voiture, demo1&quot;</span><span class="w"> </span><span class="na">init-method=</span><span class="s">&quot;init&quot;</span>
 <a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="w">        </span><span class="na">destroy-method=</span><span class="s">&quot;destroy&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
@@ -956,22 +995,22 @@
 <a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
 <a id="__codelineno-14-37" name="__codelineno-14-37" href="#__codelineno-14-37"></a><span class="nt">&lt;/objects&gt;</span>
 </code></pre></div>
-<p>Este archivo añade un objeto con la clave «car1» de tipo [Car] a las definiciones anteriores. Para inicializar este objeto, podríamos haber escrito:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;voiture1&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.springioc.demos.Voiture, demo1&quot;</span><span class="w"> </span><span class="na">init-method=</span><span class="s">&quot;init&quot;</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">        </span><span class="na">destroy-method=</span><span class="s">&quot;destroy&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>Peugeot<span class="nt">&lt;/value&gt;</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>307<span class="nt">&lt;/value&gt;</span>
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
-<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">            </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">object=</span><span class="s">&quot;personne2&quot;</span><span class="nt">/&gt;</span>
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
-<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
+<p>Este archivo añade a las definiciones anteriores un objeto de clave «voiture1» de tipo [Voiture]. Para inicializar este objeto, se podría haber escrito:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">object</span><span class="w"> </span><span class="nx">id</span><span class="o">=</span><span class="s2">&quot;voiture1&quot;</span><span class="w"> </span><span class="nx">type</span><span class="o">=</span><span class="s2">&quot;istia.st.springioc.demos.Voiture, demo1&quot;</span><span class="w"> </span><span class="nx">init</span><span class="o">-</span><span class="nx">method</span><span class="o">=</span><span class="s2">&quot;init&quot;</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">        </span><span class="nx">destroy</span><span class="o">-</span><span class="nx">method</span><span class="o">=</span><span class="s2">&quot;destroy&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">        </span><span class="o">&lt;</span><span class="kr">constructor</span><span class="o">-</span><span class="nx">arg</span><span class="w"> </span><span class="nx">index</span><span class="o">=</span><span class="s2">&quot;0&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">value</span><span class="o">&gt;</span><span class="nx">Peugeot</span><span class="o">&lt;</span><span class="err">/value&gt;</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">        </span><span class="o">&lt;</span><span class="err">/constructor-arg&gt;</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">        </span><span class="o">&lt;</span><span class="kr">constructor</span><span class="o">-</span><span class="nx">arg</span><span class="w"> </span><span class="nx">index</span><span class="o">=</span><span class="s2">&quot;1&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">value</span><span class="o">&gt;</span><span class="mf">307</span><span class="o">&lt;</span><span class="err">/value&gt;</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">        </span><span class="o">&lt;</span><span class="err">/constructor-arg&gt;</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">        </span><span class="o">&lt;</span><span class="kr">constructor</span><span class="o">-</span><span class="nx">arg</span><span class="w"> </span><span class="nx">index</span><span class="o">=</span><span class="s2">&quot;2&quot;</span><span class="o">&gt;</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">ref</span><span class="w"> </span><span class="nx">object</span><span class="o">=</span><span class="s2">&quot;personne2&quot;</span><span class="o">/&gt;</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">        </span><span class="o">&lt;</span><span class="err">/constructor-arg&gt;</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/object&gt;</span>
 </code></pre></div>
-<p>En lugar de elegir el método ya presentado, aquí hemos optado por utilizar el constructor <strong>Car(String, String, Person)</strong> de la clase. Además, el singleton [car1] define el método que se llamará durante la construcción inicial del objeto [init-method] y el método que se llamará durante la destrucción del objeto [destroy-method].</p>
-<p>Para nuestras pruebas, utilizaremos la siguiente clase de prueba de NUnit [NunitTestSpringIocDemo2]:</p>
+<p>En lugar de optar por este método ya presentado, hemos decidido aquí utilizar el constructor <strong>Carro(String, String, Persona)</strong> de la clase. Por otra parte, el singleton [voiture1] define el método que se debe llamar durante la construcción inicial del objeto [init-method] y el que se debe llamar durante la destrucción del objeto [destroy-method].</p>
+<p>Para nuestras pruebas, utilizaremos la siguiente clase de prueba NUnit [NunitTestSpringIocDemo2]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">Spring.Objects.Factory.Xml</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.IO</span>
@@ -982,12 +1021,12 @@
 <a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
 <a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span><span class="o">&lt;</span><span class="n">TestFixture</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitTestSpringIocDemo2</span>
-<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">        </span><span class="c">&#39; the singletons factory</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">         </span><span class="c">&#39; la fábrica de singletons</span>
 <a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">XmlObjectFactory</span>
 <a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>
 <a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">            </span><span class="c">&#39; create a factory instance</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">             </span><span class="c">&#39; se crea una instancia de la fábrica</span>
 <a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">            </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="p">(</span><span class="k">New</span><span class="w"> </span><span class="n">FileStream</span><span class="p">(</span><span class="s">&quot;spring-config-2.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FileMode</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span>
 <a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">            </span><span class="c">&#39; log</span>
 <a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;setup test&quot;</span><span class="p">)</span>
@@ -995,17 +1034,17 @@
 <a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>
 <a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">TearDown</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">destroy</span><span class="p">()</span>
-<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="w">            </span><span class="c">&#39; we destroy the singletons</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="w">             </span><span class="c">&#39; se destruyen los singletons</span>
 <a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a><span class="w">            </span><span class="n">factory</span><span class="p">.</span><span class="n">Dispose</span><span class="p">()</span>
-<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a><span class="w">            </span><span class="c">&#39; we free the factory</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a><span class="w">             </span><span class="c">&#39; se libera la fábrica</span>
 <a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a><span class="w">            </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">Nothing</span>
-<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="w">            </span><span class="c">&#39; follow-up</span>
+<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="w">            </span><span class="c">&#39; suivi</span>
 <a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;teardown test&quot;</span><span class="p">)</span>
 <a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-16-31" name="__codelineno-16-31" href="#__codelineno-16-31"></a>
 <a id="__codelineno-16-32" name="__codelineno-16-32" href="#__codelineno-16-32"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">Test</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-16-33" name="__codelineno-16-33" href="#__codelineno-16-33"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">demo2</span><span class="p">()</span>
-<a id="__codelineno-16-34" name="__codelineno-16-34" href="#__codelineno-16-34"></a><span class="w">            </span><span class="c">&#39; singleton retrieval [car1]]</span>
+<a id="__codelineno-16-34" name="__codelineno-16-34" href="#__codelineno-16-34"></a><span class="w">             </span><span class="c">&#39; recuperación del singleton [voiture1]</span>
 <a id="__codelineno-16-35" name="__codelineno-16-35" href="#__codelineno-16-35"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">voiture1</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Voiture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;voiture1&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">Voiture</span><span class="p">)</span>
 <a id="__codelineno-16-36" name="__codelineno-16-36" href="#__codelineno-16-36"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Voiture1=[{0}]&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">voiture1</span><span class="p">)</span>
 <a id="__codelineno-16-37" name="__codelineno-16-37" href="#__codelineno-16-37"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
@@ -1015,14 +1054,17 @@
 </code></pre></div>
 <p><strong>Comentarios</strong>:</p>
 <ul>
-<li>Los métodos de los atributos &lt;Setup()&gt; y &lt;TearDown()&gt; no sufren cambios.</li>
-<li>El método [demo2] recupera una referencia al singleton [car1] y la muestra.</li>
+  <li>los métodos de atributos &lt;Setup()&gt; y &lt;TearDown()&gt; permanecen sin cambios.
+  </li>
+  <li>El método [demo2] recupera una referencia al singleton [voiture1] y lo muestra.
+  </li>
 </ul>
-<p>La estructura del proyecto de Visual Studio sigue siendo la misma que antes. Solo se han añadido dos clases nuevas, junto con un archivo de configuración de Spring:</p>
-<p><img src="images/10000000000001240000010BFB8B3103.png" width="234" height="214" style="width:6.181cm;height:5.652cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001240000010BFB8B3103.png" /></p>
-<p>Al ejecutar la prueba de NUnit se obtienen los siguientes resultados:</p>
-<p><img src="images/10000000000002DA000000F1AA779A3B.png" width="620" height="205" style="width:16.401cm;height:5.415cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002DA000000F1AA779A3B.png" /></p>
-<p>Comentemos los resultados que aparecen en pantalla:</p>
+
+<p>La estructura del proyecto de Visual Studio sigue siendo la misma que antes. Solo han aparecido dos nuevas clases, así como un archivo de configuración de Spring:</p>
+<p><img src="images/10000000000001240000010BFB8B3103.png" width="234" height="214" style="width:6.181cm;height:5.65cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001240000010BFB8B3103.png" /></p>
+<p>La ejecución de la prueba NUnit da los siguientes resultados:</p>
+<p><img src="images/10000000000002DA000000F1AA779A3B.png" width="620" height="205" style="width:16.401cm;height:5.413cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002DA000000F1AA779A3B.png" /></p>
+<p>Comentemos las pantallas:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span>
 <span class="normal"><a href="#__codelineno-17-2">2</a></span>
 <span class="normal"><a href="#__codelineno-17-3">3</a></span>
@@ -1041,24 +1083,30 @@
 </code></pre></div></td></tr></table></div>
 <p><strong>Comentarios</strong>:</p>
 <ul>
-<li>línea 2: método de atributo [Setup] ejecutado antes de cada prueba, aquí [demo]</li>
-<li>línea 3: Spring comienza a crear el singleton [car1]. Este singleton depende del singleton [person2], que aún no existe. Por lo tanto, se crea este último y se ejecuta su método [init].</li>
-<li>línea 4: ahora se puede crear el singleton [car1]. A continuación, se ejecuta su método [init].</li>
-<li>Línea 5: El método [demo2] muestra el valor del singleton [car1]</li>
-<li>Líneas 6-8: Se ejecuta el método [TearDown] de la prueba. Los singletons se destruyen, lo que desencadena la ejecución de sus métodos [destroy]</li>
+  <li>línea 2: método de atributo [Setup] ejecutado antes de cada prueba, en este caso [demo]
+  </li>
+  <li>línea 3: Spring inicia la creación del singleton [voiture1]. Este tiene una dependencia del singleton [personne2], que no existe. Por lo tanto, se crea este último y se ejecuta su método [init].
+  </li>
+  <li>línea 4: ahora se puede crear el singleton [voiture1]. A continuación, se ejecuta su método [init].
+  </li>
+  <li>línea 5: el método [demo2] muestra el valor del singleton [voiture1]
+  </li>
+  <li>líneas 6-8: se ejecuta el método [TearDown] de la prueba. Los singletons se destruyen, lo que da lugar a la ejecución de sus métodos [destroy]
+  </li>
 </ul>
+
 <h2 id="53-ejemplo-3">5.3. <span style="color: #4f81bd">Ejemplo 3</span></h2>
-<p>Introducimos la siguiente clase nueva [PersonGroup]:</p>
+<p>Introducimos la siguiente nueva clase [GroupePersonnes]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">istia.st.springioc.demos</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
 <a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">Namespace</span><span class="w"> </span><span class="nn">istia.st.springioc.demos</span>
 <a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
 <a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">GroupePersonnes</span>
-<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">        </span><span class="c">&#39; private fields</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">         </span><span class="c">&#39; campos privados</span>
 <a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_membres</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Personne</span>
 <a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">_groupesDeTravail</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Hashtable</span>
 <a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>
-<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">        </span><span class="c">&#39; public property</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">         </span><span class="c">&#39; propiedades públicas</span>
 <a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Property</span><span class="w"> </span><span class="nf">membres</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">Personne</span><span class="p">()</span>
 <a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="w">            </span><span class="k">Get</span>
 <a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="w">                </span><span class="k">Return</span><span class="w"> </span><span class="n">_membres</span>
@@ -1077,32 +1125,32 @@
 <a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a><span class="w">            </span><span class="k">End</span><span class="w"> </span><span class="k">Set</span>
 <a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Property</span>
 <a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>
-<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a><span class="w">        </span><span class="c">&#39; default builder</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a><span class="w">         </span><span class="c">&#39; constructor por defecto</span>
 <a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">New</span><span class="p">()</span>
 <a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a>
 <a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a>
-<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a><span class="w">        </span><span class="c">&#39; object identity string GroupeDePersonnes</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a><span class="w">         </span><span class="c">&#39; cadena de identidad del objeto GroupeDePersonnes</span>
 <a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Overrides</span><span class="w"> </span><span class="k">Function</span><span class="w"> </span><span class="nf">tostring</span><span class="p">()</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span>
-<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a><span class="w">            </span><span class="c">&#39; browse the list of group members</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a><span class="w">             </span><span class="c">&#39; se recorre la lista de miembros del grupo</span>
 <a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">identité</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;[membres=(&quot;</span>
 <a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Integer</span>
 <a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a><span class="w">            </span><span class="k">For</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">To</span><span class="w"> </span><span class="n">membres</span><span class="p">.</span><span class="n">Length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
 <a id="__codelineno-18-40" name="__codelineno-18-40" href="#__codelineno-18-40"></a><span class="w">                </span><span class="n">identité</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">membres</span><span class="p">(</span><span class="n">i</span><span class="p">).</span><span class="n">ToString</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;,&quot;</span>
 <a id="__codelineno-18-41" name="__codelineno-18-41" href="#__codelineno-18-41"></a><span class="w">            </span><span class="k">Next</span>
 <a id="__codelineno-18-42" name="__codelineno-18-42" href="#__codelineno-18-42"></a><span class="w">            </span><span class="n">identité</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">membres</span><span class="p">(</span><span class="n">i</span><span class="p">).</span><span class="n">ToString</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;), groupes de travail=(&quot;</span>
-<a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a><span class="w">            </span><span class="c">&#39; browse the workgroup dictionary</span>
+<a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a><span class="w">             </span><span class="c">&#39; se recorre el diccionario de grupos de trabajo</span>
 <a id="__codelineno-18-44" name="__codelineno-18-44" href="#__codelineno-18-44"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">clés</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">IEnumerator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">groupesDeTravail</span><span class="p">.</span><span class="n">Keys</span><span class="p">.</span><span class="n">GetEnumerator</span>
 <a id="__codelineno-18-45" name="__codelineno-18-45" href="#__codelineno-18-45"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">clé</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="kt">Object</span>
 <a id="__codelineno-18-46" name="__codelineno-18-46" href="#__codelineno-18-46"></a><span class="w">            </span><span class="k">While</span><span class="w"> </span><span class="n">clés</span><span class="p">.</span><span class="n">MoveNext</span>
 <a id="__codelineno-18-47" name="__codelineno-18-47" href="#__codelineno-18-47"></a><span class="w">                </span><span class="n">clé</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clés</span><span class="p">.</span><span class="n">Current</span>
 <a id="__codelineno-18-48" name="__codelineno-18-48" href="#__codelineno-18-48"></a><span class="w">                </span><span class="n">identité</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="kt">String</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="s">&quot;[{0},{1}] &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">clé</span><span class="p">,</span><span class="w"> </span><span class="n">groupesDeTravail</span><span class="p">(</span><span class="n">clé</span><span class="p">))</span>
 <a id="__codelineno-18-49" name="__codelineno-18-49" href="#__codelineno-18-49"></a><span class="w">            </span><span class="k">End</span><span class="w"> </span><span class="k">While</span>
-<a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a><span class="w">            </span><span class="c">&#39; we return the result</span>
+<a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a><span class="w">             </span><span class="c">&#39; se devuelve el resultado</span>
 <a id="__codelineno-18-51" name="__codelineno-18-51" href="#__codelineno-18-51"></a><span class="w">            </span><span class="k">Return</span><span class="w"> </span><span class="n">identité</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;]&quot;</span>
 <a id="__codelineno-18-52" name="__codelineno-18-52" href="#__codelineno-18-52"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 <a id="__codelineno-18-53" name="__codelineno-18-53" href="#__codelineno-18-53"></a>
-<a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a><span class="w">        </span><span class="c">&#39; init-destroy methods</span>
+<a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a><span class="w">         </span><span class="c">&#39; métodos init-destroy</span>
 <a id="__codelineno-18-55" name="__codelineno-18-55" href="#__codelineno-18-55"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
 <a id="__codelineno-18-56" name="__codelineno-18-56" href="#__codelineno-18-56"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;init GroupeDePersonnes {0}&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">Me</span><span class="p">.</span><span class="n">ToString</span><span class="p">)</span>
 <a id="__codelineno-18-57" name="__codelineno-18-57" href="#__codelineno-18-57"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
@@ -1115,15 +1163,15 @@
 <a id="__codelineno-18-64" name="__codelineno-18-64" href="#__codelineno-18-64"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
 <p>Sus dos miembros privados son:</p>
-<p><strong>_members</strong>: una matriz de personas que son miembros del grupo</p>
-<p><strong>_workGroups</strong>: un diccionario que asocia a una persona con un grupo de trabajo</p>
-<p>Se puede acceder a estos miembros privados a través de propiedades públicas. El objetivo aquí es demostrar cómo Spring permite inicializar objetos complejos, como aquellos con campos de matriz o diccionario.</p>
-<p>El archivo de configuración de Spring [spring-config-3.xml] tendrá el siguiente aspecto:</p>
+<p><strong>_membres</strong>: una tabla de personas que forman parte del grupo</p>
+<p><strong>_groupesDeTravail</strong>: un diccionario que asigna una persona a un grupo de trabajo</p>
+<p>Se puede acceder a estos miembros privados a través de propiedades públicas. El objetivo aquí es mostrar cómo Spring permite inicializar objetos complejos, como los que tienen campos de tipo matriz o diccionario.</p>
+<p>El archivo de configuración de Spring [spring-config-3.xml] será el siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="cp">&lt;!DOCTYPE objects PUBLIC &quot;-//SPRING//DTD OBJECT//EN&quot;</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="cp">&quot;http://www.springframework.net/dtd/spring-objects.dtd&quot;&gt;</span>
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="nt">&lt;objects&gt;</span>
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">     </span><span class="cm">&lt;!-- people --&gt;</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">     </span><span class="cm">&lt;!-- de personas --&gt;</span>
 <a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;personne1&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.springioc.demos.Personne, demo1&quot;</span><span class="w"> </span><span class="na">init-method=</span><span class="s">&quot;init&quot;</span>
 <a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">        </span><span class="na">destroy-method=</span><span class="s">&quot;close&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">        </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;nom&quot;</span><span class="nt">&gt;</span>
@@ -1142,7 +1190,7 @@
 <a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>20<span class="nt">&lt;/value&gt;</span>
 <a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a><span class="w">        </span><span class="nt">&lt;/property&gt;</span>
 <a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
-<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a><span class="w">     </span><span class="cm">&lt;!-- a car --&gt;</span>
+<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a><span class="w">     </span><span class="cm">&lt;!-- un coche --&gt;</span>
 <a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;voiture1&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.springioc.demos.Voiture, demo1&quot;</span><span class="w"> </span><span class="na">init-method=</span><span class="s">&quot;init&quot;</span>
 <a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a><span class="w">        </span><span class="na">destroy-method=</span><span class="s">&quot;destroy&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
@@ -1155,7 +1203,7 @@
 <a id="__codelineno-19-34" name="__codelineno-19-34" href="#__codelineno-19-34"></a><span class="w">            </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">object=</span><span class="s">&quot;personne2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 <a id="__codelineno-19-35" name="__codelineno-19-35" href="#__codelineno-19-35"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
 <a id="__codelineno-19-36" name="__codelineno-19-36" href="#__codelineno-19-36"></a><span class="w">    </span><span class="nt">&lt;/object&gt;</span>
-<a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a><span class="w">     </span><span class="cm">&lt;!-- a group of people --&gt;</span>
+<a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a><span class="w">     </span><span class="cm">&lt;!-- un grupo de personas --&gt;</span>
 <a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a><span class="w">    </span><span class="nt">&lt;object</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;groupe1&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.springioc.demos.GroupePersonnes&quot;</span><span class="w"> </span><span class="na">init-method=</span><span class="s">&quot;init&quot;</span>
 <a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a><span class="w">        </span><span class="na">destroy-method=</span><span class="s">&quot;destroy&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a><span class="w">        </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;membres&quot;</span><span class="nt">&gt;</span>
@@ -1178,14 +1226,13 @@
 <a id="__codelineno-19-57" name="__codelineno-19-57" href="#__codelineno-19-57"></a><span class="nt">&lt;/objects&gt;</span>
 </code></pre></div>
 <ol>
-<li>La etiqueta &lt;<strong>list</strong>&gt; te permite inicializar un campo de tipo matriz o <strong>de tipo IList</strong> con diferentes valores.</li>
-</ol>
-<ol start="2">
-  <li>La etiqueta &lt;<b>dictionary</b>&gt; te permite hacer lo mismo con un campo que implemente la interfaz <b>IDictionary</b>
+  <li>La etiqueta &lt;<b>list</b>&gt; permite inicializar con diferentes valores un campo de tipo matriz o de tipo <b>IList</b>.
+  </li>
+  <li>La etiqueta &lt;<b>dictionary</b>&gt; permite hacer lo mismo con un campo que implemente la interfaz <b>IDictionary</b>
   </li>
 </ol>
 
-<p>Para nuestras pruebas, utilizaremos la siguiente clase de prueba de NUnit [NunitTestSpringIocDemo3]:</p>
+<p>Para nuestras pruebas, utilizaremos la siguiente clase de prueba NUnit [NunitTestSpringIocDemo3]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">Spring.Objects.Factory.Xml</span>
 <a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.IO</span>
@@ -1196,12 +1243,12 @@
 <a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>
 <a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">    </span><span class="o">&lt;</span><span class="n">TestFixture</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Class</span><span class="w"> </span><span class="nc">NunitTestSpringIocDemo3</span>
-<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">        </span><span class="c">&#39; the test object</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">         </span><span class="c">&#39; el objeto a probar</span>
 <a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">        </span><span class="k">Private</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">XmlObjectFactory</span>
 <a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>
 <a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">SetUp</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span>
-<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="w">            </span><span class="c">&#39; create a factory instance</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="w">             </span><span class="c">&#39; se crea una instancia de fábrica</span>
 <a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="w">            </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="n">XmlObjectFactory</span><span class="p">(</span><span class="k">New</span><span class="w"> </span><span class="n">FileStream</span><span class="p">(</span><span class="s">&quot;spring-config-3.xml&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FileMode</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span>
 <a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">            </span><span class="c">&#39; log</span>
 <a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;setup test&quot;</span><span class="p">)</span>
@@ -1209,15 +1256,15 @@
 <a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>
 <a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">TearDown</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a><span class="w">        </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">destroy</span><span class="p">()</span>
-<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a><span class="w">            </span><span class="c">&#39; we destroy the singletons</span>
+<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a><span class="w">             </span><span class="c">&#39; se destruyen los singletons</span>
 <a id="__codelineno-20-25" name="__codelineno-20-25" href="#__codelineno-20-25"></a><span class="w">            </span><span class="n">factory</span><span class="p">.</span><span class="n">Dispose</span><span class="p">()</span>
-<a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a><span class="w">            </span><span class="c">&#39; follow-up</span>
+<a id="__codelineno-20-26" name="__codelineno-20-26" href="#__codelineno-20-26"></a><span class="w">            </span><span class="c">&#39; suivi</span>
 <a id="__codelineno-20-27" name="__codelineno-20-27" href="#__codelineno-20-27"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;teardown test&quot;</span><span class="p">)</span>
 <a id="__codelineno-20-28" name="__codelineno-20-28" href="#__codelineno-20-28"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-20-29" name="__codelineno-20-29" href="#__codelineno-20-29"></a>
 <a id="__codelineno-20-30" name="__codelineno-20-30" href="#__codelineno-20-30"></a><span class="w">        </span><span class="o">&lt;</span><span class="n">Test</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span>_
 <a id="__codelineno-20-31" name="__codelineno-20-31" href="#__codelineno-20-31"></a><span class="w">    </span><span class="k">Public</span><span class="w"> </span><span class="k">Sub</span><span class="w"> </span><span class="nf">demo3</span><span class="p">()</span>
-<a id="__codelineno-20-32" name="__codelineno-20-32" href="#__codelineno-20-32"></a><span class="w">            </span><span class="c">&#39; retrieving the singleton [group1]</span>
+<a id="__codelineno-20-32" name="__codelineno-20-32" href="#__codelineno-20-32"></a><span class="w">             </span><span class="c">&#39; recuperación del singleton [groupe1]</span>
 <a id="__codelineno-20-33" name="__codelineno-20-33" href="#__codelineno-20-33"></a><span class="w">            </span><span class="k">Dim</span><span class="w"> </span><span class="n">groupe1</span><span class="w"> </span><span class="ow">As</span><span class="w"> </span><span class="n">GroupePersonnes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CType</span><span class="p">(</span><span class="n">factory</span><span class="p">.</span><span class="n">GetObject</span><span class="p">(</span><span class="s">&quot;groupe1&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">GroupePersonnes</span><span class="p">)</span>
 <a id="__codelineno-20-34" name="__codelineno-20-34" href="#__codelineno-20-34"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;groupe1={0}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">groupe1</span><span class="p">)</span>
 <a id="__codelineno-20-35" name="__codelineno-20-35" href="#__codelineno-20-35"></a><span class="w">        </span><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
@@ -1225,11 +1272,11 @@
 <a id="__codelineno-20-37" name="__codelineno-20-37" href="#__codelineno-20-37"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">Class</span>
 <a id="__codelineno-20-38" name="__codelineno-20-38" href="#__codelineno-20-38"></a><span class="k">End</span><span class="w"> </span><span class="k">Namespace</span>
 </code></pre></div>
-<p>El método [demo3] recupera el singleton [group1] y lo muestra.</p>
-<p>La estructura del proyecto de Visual Studio sigue siendo la misma que antes, salvo que ahora cuenta con dos clases adicionales y un archivo de configuración.</p>
-<p><img src="images/10000000000001280000011D4A7B3342.png" width="207" height="199" style="width:5.479cm;height:5.276cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001280000011D4A7B3342.png" /></p>
-<p>Al ejecutar el método [demo3] en la prueba de NUnit se obtienen los siguientes resultados:</p>
-<p><img src="images/10000000000003B60000010A61F01CE6.png" width="680" height="190" style="width:17.995cm;height:5.039cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003B60000010A61F01CE6.png" /></p>
+<p>El método [demo3] recupera el singleton [groupe1] y lo muestra.</p>
+<p>La estructura del proyecto de Visual Studio sigue siendo la misma que antes, salvo que ahora tiene dos clases y un archivo de configuración adicionales.</p>
+<p><img src="images/10000000000001280000011D4A7B3342.png" width="207" height="199" style="width:5.479cm;height:5.278cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001280000011D4A7B3342.png" /></p>
+<p>La ejecución del método [demo3] de la prueba NUnit da los siguientes resultados:</p>
+<p><img src="images/10000000000003B60000010A61F01CE6.png" width="680" height="190" style="width:17.995cm;height:5.038cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003B60000010A61F01CE6.png" /></p>
 <p><strong>Comentarios</strong>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-21-2"> 2</a></span>
@@ -1252,15 +1299,15 @@
 <a id="__codelineno-21-10" name="__codelineno-21-10"></a>teardown test
 </code></pre></div></td></tr></table></div>
 <ul>
-  <li>línea 2: método de atributo [Setup] ejecutado antes de cada prueba, aquí [demo]
+  <li>línea 2: método de atributo [Setup] ejecutado antes de cada prueba, en este caso [demo]
   </li>
-  <li>líneas 3-4: Spring comienza a crear el singleton [group1]. Este singleton depende de los singletons [person1, person2], que aún no existen. Se crean estos singletons y se ejecutan sus métodos [init].
+  <li>líneas 3-4: Spring inicia la creación del singleton [groupe1]. Este tiene una dependencia respecto a los singletons [personne1, personne2] que no existen. Estos últimos se crean y se ejecutan sus métodos [init].
   </li>
-  <li>línea 5: ahora se puede crear el singleton [group1]. A continuación, se ejecuta su método [init].
+  <li>línea 5: ahora se puede crear el singleton [groupe1]. A continuación, se ejecuta su método [init].
   </li>
-  <li>línea 6: el método [demo3] muestra el valor del singleton [group1]
+  <li>línea 6: el método [demo3] muestra el valor del singleton [groupe1]
   </li>
-  <li>Líneas 7–10: Se ejecuta el método [TearDown] de la prueba. Los singletons se destruyen, lo que desencadena la ejecución de sus métodos [destroy]
+  <li>líneas 7-10: se ejecuta el método [TearDown] de la prueba. Los singletons se destruyen, lo que da lugar a la ejecución de sus métodos [destroy]
   </li>
 </ul>
 
